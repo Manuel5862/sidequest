@@ -24,7 +24,7 @@ namespace Sidequest
 		virtual ~Quest();
 
 		static std::string status_to_string( Status status );
-		static Status Quest::string_to_status(std::string status);
+		static Status string_to_status(std::string status);
 
 		Id id;
 		std::string title = "";

@@ -16,7 +16,7 @@ namespace Sidequest
     namespace Client
     { 
         ClientApplication::ClientApplication( std::string hostname, int port)
-            : _http_client( hostname )
+            : _http_client( hostname, port )
         {
             _stubs = new Stubs(_http_client);
         }

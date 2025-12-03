@@ -29,10 +29,14 @@ namespace Sidequest {
 		database->execute_sql_statement("CREATE TABLE user(id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT unique, display_name TEXT, password TEXT);");
 		database->execute_sql_statement("CREATE TABLE quest(id INTEGER PRIMARY KEY AUTOINCREMENT, status TEXT, title TEXT, description TEXT, owner INTEGER, editor INTEGER, parent INTEGER);");
 
-		server = new Server::ServerApplication("localhost", 80, database);
+		server = new Server::ServerApplication("localhost", 8080, database);
 		thread = std::thread( &Server::ServerApplication::run, server);
 
-		client = new Client::ClientApplication("localhost", 80);
+		std::this_thread::sleep_for(std::chrono::milliseconds(100));
+
+		client = new Client::ClientApplication("localhost", 8080);
+
+
 	}
 
 	void RestTest::TearDown()
