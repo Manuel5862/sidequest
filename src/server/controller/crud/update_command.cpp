@@ -1,5 +1,3 @@
-#pragma once
-
 #include "update_command.h"
 
 #include <string>

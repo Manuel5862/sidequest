@@ -1,5 +1,3 @@
-#pragma once
-
 #include "read_command.h"
 
 #include <string>

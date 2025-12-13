@@ -1,5 +1,3 @@
-#pragma once
-
 #include "list_quest_command.h"
 
 #include <string>

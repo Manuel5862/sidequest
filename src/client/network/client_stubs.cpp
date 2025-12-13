@@ -1,5 +1,3 @@
-#pragma once
-
 #include "client_stubs.h"
 
 #include "httplib.h"

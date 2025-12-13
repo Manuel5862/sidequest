@@ -1,5 +1,3 @@
-#pragma once
-
 #include "connection_handler.h"
 
 #include "httplib.h"

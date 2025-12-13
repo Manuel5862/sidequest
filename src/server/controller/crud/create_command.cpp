@@ -1,5 +1,3 @@
-#pragma once
-
 #include "create_command.h"
 
 #include <string>

@@ -1,5 +1,3 @@
-#pragma once
-
 #include "delete_command.h"
 
 #include <string>
