@@ -124,3 +124,29 @@ TEST_F(CRUDTestsUser, CRUD_USER_DELETE_NON_EXISTENT)
 		delete(user);
 	}
 }
+
+TEST_F(CRUDTestsUser, AUTHENTICATE_USER)
+{
+	auto user = new ServerUser(database, "auth_user@hs-aalen.de", "Auth User", "secretpassword");
+	user->create_on_database();
+	auto id = user->id;
+	delete(user);
+
+	auto authenticated_user = ServerUser::authenticate(database, "auth_user@hs-aalen.de", "secretpassword");
+	std::cout << "Authenticated user: " << (authenticated_user ? "yes" : "no") << std::endl;
+	ASSERT_NE(authenticated_user, nullptr);
+	EXPECT_EQ(authenticated_user->id, id);
+	EXPECT_EQ(authenticated_user->email, "auth_user@hs-aalen.de");
+	EXPECT_EQ(authenticated_user->display_name, "Auth User");
+	delete(authenticated_user);
+
+	// Test wrong password
+	auto failed_auth = ServerUser::authenticate(database, "auth_user@hs-aalen.de", "wrongpassword");
+	std::cout << "Failed auth: " << (failed_auth ? "yes" : "no") << std::endl;
+	ASSERT_EQ(failed_auth, nullptr);
+
+	// Test non-existent user
+	auto non_existent = ServerUser::authenticate(database, "nonexistent@hs-aalen.de", "password");
+	std::cout << "Non existent: " << (non_existent ? "yes" : "no") << std::endl;
+	ASSERT_EQ(non_existent, nullptr);
+}

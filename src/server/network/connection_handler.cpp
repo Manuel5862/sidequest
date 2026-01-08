@@ -32,6 +32,12 @@ namespace Sidequest
             server->Put(endpoint, function);
         }
 
+        void ConnectionHandler::register_post_command(std::string endpoint, CommandHandler* command)
+        {
+            auto function = command->get_function();
+            server->Post(endpoint, function);
+        }
+
         void ConnectionHandler::register_delete_command(std::string endpoint, CommandHandler* command)
         {
             auto function = command->get_function();

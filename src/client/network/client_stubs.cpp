@@ -80,6 +80,24 @@ namespace Sidequest
                 throw RemoteCallFailedException("read user failed");
         }
 
+		SerialisableUser* Stubs::login_user(std::string email, std::string password)
+		{
+			json json_body;
+			json_body["email"] = email;
+			json_body["password"] = password;
+			std::string body = json_body.dump();
+			auto response = _http_client.Put("/api/user/login", body, "text/plain");
+			if (response.error() != httplib::Error::Success)
+				throw RemoteCallFailedException(response.error());
+			if (response->status != httplib::StatusCode::OK_200)
+				throw RemoteCallFailedException("login failed");
+
+			auto json_response = json::parse(response->body);
+			SerialisableUser* user = new SerialisableUser();
+			user->from_json(json_response);
+			return user;
+		}     
+        
         Id Stubs::create_quest(SerialisableQuest* quest)
         {
             std::string body = quest->to_json().dump();

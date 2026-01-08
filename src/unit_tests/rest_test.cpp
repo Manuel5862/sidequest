@@ -24,7 +24,7 @@ namespace Sidequest {
 
 	void RestTest::SetUp()
 	{
-		// database = new Server::Database("unittest.db");
+		// database = new Server::Database(":memory:");
 		database = new Server::Database(":memory:");
 		database->execute_sql_statement("CREATE TABLE user(id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT unique, display_name TEXT, password TEXT);");
 		database->execute_sql_statement("CREATE TABLE quest(id INTEGER PRIMARY KEY AUTOINCREMENT, status TEXT, title TEXT, description TEXT, owner INTEGER, editor INTEGER, parent INTEGER);");

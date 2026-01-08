@@ -22,6 +22,7 @@ namespace Sidequest
 			
 			void register_get_command(std::string endpoint, CommandHandler* command);
 			void register_put_command(std::string endpoint, CommandHandler* command);
+			void register_post_command(std::string endpoint, CommandHandler* command);
 			void register_delete_command(std::string endpoint, CommandHandler* command);
 
 			void listen();

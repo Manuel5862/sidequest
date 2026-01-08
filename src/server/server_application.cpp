@@ -15,6 +15,8 @@
 #include "controller/crud/update_command.h"
 #include "controller/crud/delete_command.h"
 
+#include "controller/login_command.h"
+
 #include "view/list_quest_command.h"
 
 namespace Sidequest
@@ -61,6 +63,8 @@ namespace Sidequest
 			connection_handler->register_get_command("/api/user/:id/read", new Sidequest::Server::ReadCommand<ServerUser>(database));
 			connection_handler->register_put_command("/api/user/:id/update", new Sidequest::Server::UpdateCommand<ServerUser>(database));
 			connection_handler->register_delete_command("/api/user/:id/delete", new Sidequest::Server::DeleteCommand<ServerUser>(database));
+
+			connection_handler->register_put_command("/api/user/login", new Sidequest::Server::LoginCommand(database));
 
 			connection_handler->register_put_command("/api/quest/create", new Sidequest::Server::CreateCommand<ServerQuest>(database));
 			connection_handler->register_get_command("/api/quest/:id/read", new Sidequest::Server::ReadCommand<ServerQuest>(database));

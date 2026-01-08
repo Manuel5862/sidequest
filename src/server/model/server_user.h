@@ -26,9 +26,11 @@ namespace Sidequest
 			virtual void update_on_database() override;
 			virtual void delete_on_database() override;
 
-			void read_from_query( Query& query );
+		void read_from_query( Query& query );
 
-			virtual std::string class_id() override;
+		static ServerUser* authenticate(Database* database, std::string email, std::string password);
+
+		virtual std::string class_id() override;
 		};
 
 	}

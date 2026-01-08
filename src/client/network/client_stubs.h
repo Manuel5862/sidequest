@@ -34,6 +34,8 @@ namespace Sidequest
 			void update_user(SerialisableUser* user);
 			void delete_user(Id id);
 
+			SerialisableUser* login_user(std::string email, std::string password);
+
 			Id create_quest(SerialisableQuest* quest);
 			SerialisableQuest* read_quest(Id id);
 			void update_quest(SerialisableQuest* quest);

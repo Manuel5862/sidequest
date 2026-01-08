@@ -7,6 +7,7 @@
 #include "client_application.h"
 #include "network/client_stubs.h"
 #include "network/serialisable_user.h"
+#include "model/server_user.h"
 
 using namespace Sidequest;
 
@@ -61,6 +62,23 @@ namespace Sidequst {
 		delete(user1);
 		delete(user2);
 		delete(user3);
+	}
+
+	TEST_F(RestTest, USER_CREATE_THEN_LOGIN)
+	{
+		// Create user directly in DB
+		auto db_user = new Sidequest::Server::ServerUser(database, "test@hs-aalen.de", "REST Test User", "password123");
+		db_user->create_on_database();
+		auto id = db_user->id;
+		delete(db_user);
+
+		auto logged_in_user = client->stubs()->login_user("test@hs-aalen.de", "password123");
+
+		ASSERT_EQ(id, logged_in_user->id);
+		ASSERT_EQ("REST Test User", logged_in_user->display_name);
+		ASSERT_EQ("test@hs-aalen.de", logged_in_user->email);
+
+		delete(logged_in_user);
 	}
 
 }
