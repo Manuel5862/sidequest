@@ -37,6 +37,10 @@ namespace Sidequest
 			{ "title", title },
 			{ "description", description },
 			{ "status", status },
+
+			{ "created_at", created_at },
+    		{ "updated_at", updated_at },
+    		{ "is_deleted", is_deleted }
 		};
 
 		json["parent"] = serialize_loadable_pointer(dynamic_cast<JsonSerialisable*>(parent), parent_id, serialise_parent_recursive);
@@ -56,6 +60,18 @@ namespace Sidequest
 		title = json.at("title");
 		description = json.at("description");
 		status = json.at("status");
+
+
+		// TODO: Optional überprüfen auch description
+		
+		if (json.contains("created_at"))
+		    json.at("created_at").get_to(created_at);
+			
+		if (json.contains("updated_at"))
+		    json.at("updated_at").get_to(updated_at);
+			
+		if (json.contains("is_deleted"))
+		    json.at("is_deleted").get_to(is_deleted);
 
 		parent = deserialize_loadable_pointer<SerialisableQuest>(json.at("parent"), parent_id);
 		owner  = deserialize_loadable_pointer<SerialisableUser> (json.at("owner"),  owner_id);

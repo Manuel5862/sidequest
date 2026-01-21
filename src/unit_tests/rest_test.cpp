@@ -27,7 +27,7 @@ namespace Sidequest {
 		// database = new Server::Database(":memory:");
 		database = new Server::Database(":memory:");
 		database->execute_sql_statement("CREATE TABLE user(id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT unique, display_name TEXT, password TEXT);");
-		database->execute_sql_statement("CREATE TABLE quest(id INTEGER PRIMARY KEY AUTOINCREMENT, status TEXT, title TEXT, description TEXT, owner INTEGER, editor INTEGER, parent INTEGER);");
+		database->execute_sql_statement("CREATE TABLE quest(id INTEGER PRIMARY KEY AUTOINCREMENT, status TEXT, title TEXT, description TEXT, owner INTEGER, editor INTEGER, parent INTEGER, created_at INTEGER, updated_at INTEGER, is_deleted INTEGER);");
 
 		server = new Server::ServerApplication("localhost", 8080, database);
 		thread = std::thread( &Server::ServerApplication::run, server);

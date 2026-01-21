@@ -4,6 +4,8 @@
 
 #include "user.h"
 
+#include <time.h>
+
 namespace Sidequest 
 {
 
@@ -24,6 +26,10 @@ namespace Sidequest
 		, editor(editor)
 		, parent(parent)
 	{
+		created_at = time(nullptr);
+		updated_at = created_at;
+		is_deleted = false;
+
 		if (owner != nullptr)
 			owner_id = owner->id;
 		if (editor != nullptr)
@@ -59,5 +65,39 @@ namespace Sidequest
 			return Status::inactive;
 		throw std::runtime_error("illegal status");
 	}
+
+
+	void Quest::set_title(const std::string& new_title)
+	{
+    	if (title != new_title) {
+        	title = new_title;
+        	updated_at = time(nullptr);
+    	}
+	}
+
+	void Quest::set_description(const std::string& new_description)
+	{
+    	if (description != new_description) {
+        	description = new_description;
+        	updated_at = time(nullptr);
+    	}
+	}
+
+	void Quest::set_status(Status s)
+	{
+    	if (status != s) {
+        	status = s;
+        	updated_at = time(nullptr);
+    	}
+	}
+
+	void Quest::set_deleted(bool value)
+	{
+		if (is_deleted != value) {
+        	is_deleted = value;
+        	updated_at = time(nullptr);
+    	}
+	}
+
 
 }

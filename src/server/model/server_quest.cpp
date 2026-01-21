@@ -32,10 +32,18 @@ namespace Sidequest
 
 		void ServerQuest::create_on_database()
 		{
-			auto query = Query(database, "INSERT INTO quest(title, description, status, owner, editor, parent ) VALUES (?, ?, ?, ?, ?, ?);");
-			bind_all_parameters(query);
+    		auto query = Query(
+        		database,
+        		"INSERT INTO quest(title, description, status, owner, editor, parent, created_at, updated_at, is_deleted) "
+        		"VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);"
+    		);
 
+    		bind_all_parameters(query);
+    		query.bind(7, created_at);
+    		query.bind(8, updated_at);
+    		query.bind(9, is_deleted ? 1 : 0);
 			query.next_row();
+			
 			if (!query.is_done())
 				throw UnableToCreateObjectException(title);
 
@@ -44,7 +52,12 @@ namespace Sidequest
 
 		void ServerQuest::read_on_database(Id id)
 		{
-			auto query = Query(database, "SELECT id, title, description, status, owner, editor, parent FROM quest WHERE id=?;");
+			auto query = Query(
+			    database,
+			    "SELECT id, title, description, status, owner, editor, parent, created_at, updated_at, is_deleted "
+			    "FROM quest WHERE id=?;"
+			);
+			
 			query.bind(1, id);
 			query.next_row();
 			if (!query.has_rows())
@@ -54,16 +67,33 @@ namespace Sidequest
 
 		void ServerQuest::update_on_database()
 		{
-			auto query = Query(database, "UPDATE quest set title=?, description=?, status=?, owner=?, editor=?, parent=? WHERE id=?;");
-			bind_all_parameters(query);
-			query.bind(7, id);
-
-			query.next_row();
-			if (!query.is_done())
-				throw UnableToCreateObjectException(title);
-
-			id = query.last_insert_rowid();
+		    updated_at = std::time(nullptr);
+		
+		    auto query = Query(
+		        database,
+		        "UPDATE quest SET "
+		        "title=?, description=?, status=?, owner=?, editor=?, parent=?, updated_at=?, is_deleted=? "
+		        "WHERE id=?;"
+		    );
+		
+		    bind_all_parameters(query);
+		    query.bind(7, updated_at);
+		    query.bind(8, is_deleted ? 1 : 0);
+		    query.bind(9, id);
+		
+		    query.next_row();
+		    if (!query.is_done())
+		        throw UnableToUpdateObjectException(title);
 		}
+		
+		// Soft delete: set is_deleted to true
+		void ServerQuest::delete_on_database()
+		{
+    		is_deleted = true;
+    		update_on_database();
+		}
+
+		/* ------- Old Delete Function -------
 
 		void ServerQuest::delete_on_database()
 		{
@@ -73,6 +103,7 @@ namespace Sidequest
 			if (!query.is_done())
 				throw UnableToDeleteObjectException( "quest: " + std::to_string(id) );
 		}
+		*/
 
 		std::string ServerQuest::class_id()
 		{
@@ -114,6 +145,11 @@ namespace Sidequest
 			owner_id = query.optional_int_value("owner");
 			editor_id = query.optional_int_value("editor");
 			parent_id = query.optional_int_value("parent");
+
+
+			created_at = query.int_value("created_at");
+			updated_at = query.int_value("updated_at");
+			is_deleted = query.int_value("is_deleted") != 0;
 		}
 	}
 }

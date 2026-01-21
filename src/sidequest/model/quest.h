@@ -30,6 +30,10 @@ namespace Sidequest
 		std::string title = "";
 		std::string description = "";
 		Status status = Status::initial;
+		time_t created_at;
+		time_t updated_at;
+		bool is_deleted;
+
 
 		User* owner = nullptr;
 		std::optional<Id> owner_id;
@@ -41,5 +45,10 @@ namespace Sidequest
 		std::optional<Id> parent_id;
 
 		std::vector<Quest*> subquests;
+
+		void set_title(const std::string& new_title);
+		void set_description(const std::string& new_description);
+		void set_status(Status status);
+		void set_deleted(bool value);
 	};
 }
