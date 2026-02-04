@@ -33,7 +33,7 @@ namespace Sidequest
 
 		void ServerUser::create_on_database()
 		{
-			std::cout << "Creating user with email: " << email << ", password: " << password << std::endl << std::flush;
+			//std::cout << "Creating user with email: " << email << ", password: " << password << std::endl << std::flush;
 			auto query = Query(database, "INSERT INTO user(email, display_name, password) VALUES (?, ?, ?);" );
 			query.bind( 1, email );
 			query.bind( 2, display_name );

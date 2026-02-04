@@ -25,6 +25,7 @@ set(FILE_TYPES *.cpp *.h )
 # ===============================
 include_directories(${SIDEQUEST_INCLUDE_DIR})
 include_directories(${SIDEQUEST_DEPENDENCIES_DIR})
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src)
 link_directories(${SIDEQUEST_DEPENDENCIES_DIR})
 
 # ===============================
@@ -67,13 +68,15 @@ list(REMOVE_ITEM CLIENT_SOURCES "src/client/main.cpp")
 add_library(client_lib ${CLIENT_SOURCES} )
 
 add_dependencies(client_lib sidequest_lib)
+# client_lib uses Server-side storage primitives (Database/Query)
+target_link_libraries(client_lib server_lib)
 
 # ===============================
 # Component client executable
 # ===============================
 add_executable(client src/client/main.cpp)
 
-target_link_libraries(client client_lib sidequest_lib sqlite3)
+target_link_libraries(client client_lib server_lib sidequest_lib sqlite3)
 
 # set the application working directory
 include_directories(${SIDEQUEST_CLIENT_INCLUDE_DIR})
