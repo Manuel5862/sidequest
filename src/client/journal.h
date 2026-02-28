@@ -10,10 +10,10 @@ public:
 
     void add_entry(const journalEntry& entry);
     std::vector<journalEntry> get_unsynced_entries();
-    void mark_synced(const journalEntry& entry);
+
+    int user_id;  // aktuell angemeldeter Benutzer
+    Sidequest::Server::Database* database; // jetzt public für Testzugriff
 
 private:
-    int user_id;  // aktuell angemeldeter Benutzer
     std::vector<journalEntry> entries;
-    Sidequest::Server::Database* database; 
 };

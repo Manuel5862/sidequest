@@ -4,6 +4,8 @@
 #include <vector>
 #include <ctime>
 
+#include <iostream>
+
 
 journal::journal(int user_id, Sidequest::Server::Database* db)
     : user_id(user_id), database(db) {}
@@ -23,7 +25,7 @@ void journal::add_entry(const journalEntry& entry)
     q.bind(3, entry.quest_id);
     q.bind(4, entry.quest_data_json);
     q.bind(5, entry.timestamp);
-    q.bind(6, 0); // not synced
+    q.bind(6, entry.synced ? 1 : 0);
 
     q.next_row();
 }
@@ -32,7 +34,7 @@ std::vector<journalEntry> journal::get_unsynced_entries()
 {
     Sidequest::Server::Query q(
         database,
-        "SELECT * FROM journal_entry WHERE synced = 0 AND user_id = ?;"
+        "SELECT * FROM journal_entry WHERE user_id = ? AND synced = 0;"
     );
     q.bind(1, user_id);
 
@@ -46,20 +48,10 @@ std::vector<journalEntry> journal::get_unsynced_entries()
         e.timestamp = q.int_value("timestamp");
         e.quest_data_json = q.text_value("quest_data_json");
         e.operation = string_to_operation(q.text_value("operation"));
-        e.synced = false;
-
+        e.synced = q.int_value("synced") != 0;
         result.push_back(e);
         q.next_row();
     }
 
     return result;
-}
-
-void journal::mark_synced(const journalEntry& entry) {
-    Sidequest::Server::Query q(
-        database,
-        "UPDATE journal_entry SET synced = 1 WHERE id = ?;"
-    );
-    q.bind(1, entry.id);
-    q.next_row();
 }

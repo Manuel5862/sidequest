@@ -39,8 +39,11 @@ namespace Sidequest
 			int columnCount = sqlite3_column_count( statement );
 			for (int i = 0; i < columnCount; ++i) {
 				const char* name = sqlite3_column_name( statement, i );
-				if (name) {
+				if (name != nullptr) {
 					(*column_indices)[std::string( name ) ] = i;
+				} else {
+					// Handle NULL column name by using a default name
+					(*column_indices)["_column_" + std::to_string(i)] = i;
 				}
 			}
 			columns_by_statement[statement] = column_indices;

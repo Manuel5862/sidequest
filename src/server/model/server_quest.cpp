@@ -39,9 +39,7 @@ namespace Sidequest
     		);
 
     		bind_all_parameters(query);
-    		query.bind(7, created_at);
-    		query.bind(8, updated_at);
-    		query.bind(9, is_deleted ? 1 : 0);
+
 			query.next_row();
 			
 			if (!query.is_done())
@@ -133,6 +131,9 @@ namespace Sidequest
 			else
 				query.bind_null(6);
 
+			query.bind(7, created_at);
+			query.bind(8, updated_at);
+			query.bind(9, is_deleted ? 1 : 0);
 		}
 
 		void ServerQuest::read_from_query(Query& query)

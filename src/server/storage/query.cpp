@@ -95,7 +95,7 @@ namespace Sidequest
 		{
 			int column_index = database->column_cache->get_column_index(prepared_statement, column_name);
 			auto c_str = reinterpret_cast<const char*>(sqlite3_column_text(prepared_statement, column_index));
-			std::string result(c_str);
+			std::string result(c_str ? c_str : "");
 			return result;
 		}
 

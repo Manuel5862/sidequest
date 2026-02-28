@@ -30,7 +30,7 @@ int journalEntry::generate_temp_id() {
 
 // Konstruktor für neue Einträge
 journalEntry::journalEntry(Operation op, Sidequest::SerialisableQuest& quest)
-    : id(-1), operation(op), timestamp(std::time(nullptr)), synced(false)
+    : id(generate_temp_id()), operation(op), timestamp(std::time(nullptr))
 {
     quest_id = (quest.id != 0) ? quest.id : generate_temp_id();
     quest_data_json = quest.to_json(true).dump();
@@ -38,5 +38,5 @@ journalEntry::journalEntry(Operation op, Sidequest::SerialisableQuest& quest)
 
 // Standard-Konstruktor für DB-Lesevorgänge
 journalEntry::journalEntry()
-    : id(-1), quest_id(-1), timestamp(0), operation(Operation::Create), synced(false)
+     : id(-1), quest_id(-1), timestamp(0), operation(Operation::Create), synced(false)
 {}

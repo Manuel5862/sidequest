@@ -17,6 +17,9 @@
 
 #include "controller/login_command.h"
 
+#include "controller/journal_sync_command.h"
+#include "controller/journal_pull_command.h"
+
 #include "view/list_quest_command.h"
 
 namespace Sidequest
@@ -65,6 +68,9 @@ namespace Sidequest
 			connection_handler->register_delete_command("/api/user/:id/delete", new Sidequest::Server::DeleteCommand<ServerUser>(database));
 
 			connection_handler->register_put_command("/api/user/login", new Sidequest::Server::LoginCommand(database));
+
+			connection_handler->register_put_command("/api/journal/sync", new Sidequest::Server::JournalSyncCommand(database));
+			connection_handler->register_get_command(R"(/api/journal/([0-9]+)/entries)", new Sidequest::Server::JournalPullCommand(database));
 
 			connection_handler->register_put_command("/api/quest/create", new Sidequest::Server::CreateCommand<ServerQuest>(database));
 			connection_handler->register_get_command("/api/quest/:id/read", new Sidequest::Server::ReadCommand<ServerQuest>(database));

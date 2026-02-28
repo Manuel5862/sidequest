@@ -42,6 +42,7 @@ find_directories(SERVER_SOURCE_DIRS "src/server" "${FILE_TYPES}")
 generate_source_tree(SERVER_SOURCES "${SERVER_SOURCE_DIRS}" "${FILE_TYPES}")
 list(REMOVE_ITEM SERVER_SOURCES "src/server/main.cpp")
 add_library(server_lib ${SERVER_SOURCES} )
+target_sources(server_lib PRIVATE src/server/controller/journal_pull_command.cpp src/server/controller/journal_pull_command.h)
 
 add_dependencies(server_lib sidequest_lib)
 # <- Minimaler Fix: server_lib kennt sidequest_lib

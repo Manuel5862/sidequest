@@ -32,6 +32,8 @@
 *.app
 
 
+*.tex
+
 # Bulid directories
 /build/     
 /.vscode/
